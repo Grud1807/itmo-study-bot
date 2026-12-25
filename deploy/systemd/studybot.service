@@ -1,0 +1,22 @@
+[Unit]
+Description=ITMO personal study Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/itmo-study-bot
+EnvironmentFile=/opt/itmo-study-bot/.env
+ExecStart=/opt/itmo-study-bot/.venv/bin/python -m studybot.campus
+Restart=always
+RestartSec=5
+User=studybot
+Group=studybot
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/itmo-study-bot/data
+
+[Install]
+WantedBy=multi-user.target
+
